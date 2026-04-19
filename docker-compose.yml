@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  personality-profiler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: personality-profiler
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python main.py
